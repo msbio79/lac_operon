@@ -539,12 +539,27 @@ body, html {
     transform: scale(1.05);
 }
 
-/* 시뮬레이션 상태창 오버레이 (간단하고 작게 배치) */
-.status-overlay {
+/* 사이드바 접힘 시 하단에 가로로 나란히 배치될 제어/상태창 래퍼 */
+.bottom-overlays-wrapper {
     position: absolute;
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
+    display: flex;
+    gap: 0;
+    align-items: flex-end;
+    z-index: 80;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.bottom-overlays-wrapper > * {
+    pointer-events: auto;
+}
+
+/* 시뮬레이션 상태창 오버레이 (간단하고 작게 배치) */
+.status-overlay {
+    position: relative;
     width: max-content;
     max-width: 800px;
     background-color: var(--bg-overlay);
@@ -658,27 +673,28 @@ body, html {
 
 /* 플로팅 시뮬레이션 제어 바 */
 .floating-controls {
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+    position: relative;
     background-color: var(--bg-overlay);
-    border: 1px solid var(--border-color);
+    border: 0 solid var(--border-color);
     border-radius: var(--border-radius-lg);
-    padding: 8px 12px;
+    padding: 0;
     box-shadow: 0 8px 24px var(--shadow-color);
     backdrop-filter: blur(10px);
     display: flex;
     gap: 10px;
-    z-index: 85;
     opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+    max-width: 0;
+    margin-right: 0;
+    overflow: hidden;
+    transition: all var(--transition-speed) ease;
 }
 
-.sidebar.collapsed + .canvas-container .floating-controls {
+.sidebar.collapsed + .canvas-container .bottom-overlays-wrapper .floating-controls {
     opacity: 1;
-    pointer-events: auto;
+    max-width: 300px;
+    padding: 8px 12px;
+    margin-right: 16px;
+    border-width: 1px;
 }
 
 .float-btn {
@@ -805,15 +821,23 @@ body, html {
         pointer-events: none;
     }
     
-    .status-overlay {
+    .bottom-overlays-wrapper {
+        flex-direction: column-reverse;
         bottom: 16px;
         left: 16px;
         right: 16px;
+        transform: none;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .status-overlay {
+        width: 100%;
         padding: 14px 18px;
     }
 
-    .floating-controls {
-        top: auto;
-        bottom: 160px;
+    .sidebar.collapsed + .canvas-container .bottom-overlays-wrapper .floating-controls {
+        margin-right: 0;
+        margin-bottom: 0;
     }
 }
